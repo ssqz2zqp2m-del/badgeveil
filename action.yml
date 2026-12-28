@@ -1,0 +1,14 @@
+name: BadgeVeil PNG check
+description: Block publication of PNG files with removable metadata without printing paths or metadata.
+inputs:
+  path:
+    description: A PNG or directory in the checked-out repository, relative to its root.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Inspect PNGs
+      shell: bash
+      env:
+        BADGEVEIL_PATH: ${{ inputs.path }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/scan-ci.sh"
